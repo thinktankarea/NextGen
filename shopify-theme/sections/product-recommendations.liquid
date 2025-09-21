@@ -1,0 +1,47 @@
+{% if recommendations.performed and recommendations.products_count > 0 %}
+  <section class="product-recommendations" data-section-id="{{ section.id }}">
+    <div class="section-heading">
+      <h2>{{ section.settings.heading }}</h2>
+      {% if section.settings.subheading != blank %}
+        <p>{{ section.settings.subheading }}</p>
+      {% endif %}
+    </div>
+
+    <div class="product-grid-items">
+      {% for product in recommendations.products %}
+        <article class="product-card">
+          <a href="{{ product.url }}" class="product-media">
+            {% if product.featured_image %}
+              {{ product.featured_image | image_url: width: 600 | image_tag: alt: product.featured_image.alt, loading: 'lazy' }}
+            {% endif %}
+          </a>
+          <div class="product-details">
+            <h3><a href="{{ product.url }}">{{ product.title }}</a></h3>
+            <p class="price">{{ product.price | money }}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Product recommendations",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "You may also like"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Customers often purchase these complementary products."
+    }
+  ],
+  "templates": ["product"]
+}
+{% endschema %}

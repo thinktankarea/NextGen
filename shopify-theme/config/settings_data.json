@@ -1,0 +1,140 @@
+{
+  "current": {
+    "settings": {
+      "colors_background": "#ffffff",
+      "colors_text": "#0f172a",
+      "colors_accent": "#2563eb",
+      "typography_heading": "sans-serif",
+      "typography_body": "inter",
+      "enable_cart_drawer": true
+    },
+    "sections": {
+      "header": {
+        "type": "header",
+        "settings": {
+          "logo": "",
+          "menu": "main-menu",
+          "show_cta": true,
+          "cta_label": "Shop now",
+          "cta_link": "/collections/all",
+          "show_announcement": true,
+          "announcement_text": "Free shipping on orders over $75",
+          "announcement_background": "#0f172a",
+          "announcement_text_color": "#ffffff"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "blocks": {
+          "footer-menu-1": {
+            "type": "menu",
+            "settings": {
+              "menu_title": "Shop",
+              "menu": "footer"
+            }
+          },
+          "footer-menu-2": {
+            "type": "menu",
+            "settings": {
+              "menu_title": "Support",
+              "menu": "footer-secondary"
+            }
+          }
+        },
+        "block_order": [
+          "footer-menu-1",
+          "footer-menu-2"
+        ],
+        "settings": {
+          "heading": "About our brand",
+          "description": "Thoughtfully crafted products designed to enhance everyday rituals.",
+          "show_social": true,
+          "social_instagram": "",
+          "social_facebook": "",
+          "social_tiktok": "",
+          "show_payment_icons": true
+        }
+      },
+      "hero": {
+        "type": "hero",
+        "settings": {
+          "preheading": "New collection",
+          "heading": "Elevate your everyday essentials",
+          "text": "Discover sustainably sourced products crafted for intentional living.",
+          "background_image": "",
+          "overlay_color": "#0f172a",
+          "overlay_opacity": 0.5,
+          "primary_label": "Shop featured",
+          "primary_link": "/collections/all",
+          "secondary_label": "View story",
+          "secondary_link": "/pages/about"
+        }
+      },
+      "feature_grid": {
+        "type": "feature-grid",
+        "blocks": {
+          "feature-1": {
+            "type": "feature",
+            "settings": {
+              "icon": "",
+              "title": "Small-batch crafted",
+              "text": "Each product is meticulously produced to guarantee quality in every order."
+            }
+          },
+          "feature-2": {
+            "type": "feature",
+            "settings": {
+              "icon": "",
+              "title": "Earth friendly",
+              "text": "Sustainably sourced materials and packaging keep our footprint light."
+            }
+          },
+          "feature-3": {
+            "type": "feature",
+            "settings": {
+              "icon": "",
+              "title": "Dedicated support",
+              "text": "Our team is here to help with sizing, gifting, and bespoke requests."
+            }
+          }
+        },
+        "block_order": [
+          "feature-1",
+          "feature-2",
+          "feature-3"
+        ],
+        "settings": {
+          "heading": "Why customers choose us",
+          "subheading": "Premium ingredients, thoughtful design, and sustainable production."
+        }
+      },
+      "product_grid": {
+        "type": "product-grid",
+        "settings": {
+          "heading": "Featured products",
+          "subheading": "A curated selection of customer favorites.",
+          "collection": "frontpage",
+          "products_to_show": 4,
+          "show_vendor": false,
+          "show_view_all": true,
+          "view_all_label": "View all"
+        }
+      },
+      "newsletter": {
+        "type": "newsletter",
+        "settings": {
+          "heading": "Stay in the know",
+          "text": "Early access to launches, exclusive promotions, and stories from our makers.",
+          "placeholder": "Enter your email",
+          "button_label": "Join the list"
+        }
+      }
+    },
+    "order": [
+      "hero",
+      "feature_grid",
+      "product_grid",
+      "newsletter"
+    ]
+  }
+}

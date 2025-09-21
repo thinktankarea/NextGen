@@ -1,0 +1,40 @@
+{
+  "accessibility": {
+    "skip_to_content": "Skip to content"
+  },
+  "general": {
+    "newsletter_form": {
+      "email_placeholder": "Email address",
+      "confirmation": "You're subscribed!"
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next",
+      "current_page": "Page {{ current }} of {{ total }}"
+    },
+    "copyright": "All rights reserved."
+  },
+  "products": {
+    "product": {
+      "quantity": "Quantity",
+      "select_variant": "Select an option",
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out",
+      "share": "Share",
+      "empty": "This collection currently has no products"
+    }
+  },
+  "collections": {
+    "sorting": {
+      "title": "Sort by"
+    },
+    "general": {
+      "no_matches": "No products found"
+    }
+  },
+  "sections": {
+    "onboarding": {
+      "no_content": "Use the theme editor to populate this section with products."
+    }
+  }
+}
