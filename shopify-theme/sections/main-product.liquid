@@ -1,0 +1,111 @@
+<section class="product-main" data-section-id="{{ section.id }}">
+  <div class="product-media">
+    {% if product.media.size > 0 %}
+      <div class="product-gallery">
+        {% for media in product.media %}
+          <div class="product-media-item" data-media-type="{{ media.media_type }}">
+            {{ media | media_tag: class: 'product-media-tag', image_size: 'master' }}
+          </div>
+        {% endfor %}
+      </div>
+    {% elsif product.featured_image %}
+      {{ product.featured_image | image_url: width: 900 | image_tag: alt: product.featured_image.alt }}
+    {% endif %}
+  </div>
+
+  <div class="product-info">
+    <h1>{{ product.title }}</h1>
+    <div class="product-vendor">
+      {% if section.settings.show_vendor %}
+        <span>{{ product.vendor }}</span>
+      {% endif %}
+    </div>
+
+    <div class="product-pricing">
+      <span class="price">{{ product.selected_or_first_available_variant.price | money }}</span>
+      {% if product.compare_at_price_max > product.price %}
+        <span class="compare">{{ product.selected_or_first_available_variant.compare_at_price | money }}</span>
+      {% endif %}
+    </div>
+
+    {% if product.description != blank %}
+      <div class="product-description">
+        {{ product.description }}
+      </div>
+    {% endif %}
+
+    {% form 'product', product, id: 'ProductForm-' | append: section.id, class: 'product-form' %}
+      {% if product.has_only_default_variant %}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      {% else %}
+        <div class="product-options">
+          <label for="Variant-{{ section.id }}">{{ 'products.product.select_variant' | t }}</label>
+          <select id="Variant-{{ section.id }}" name="id">
+            {% for variant in product.variants %}
+              {% assign option_label = variant.title %}
+              {% if variant.available %}
+                <option value="{{ variant.id }}" {% if variant == product.selected_or_first_available_variant %}selected{% endif %}>
+                  {{ option_label }} - {{ variant.price | money }}
+                </option>
+              {% else %}
+                <option value="{{ variant.id }}" disabled>
+                  {{ option_label }} - {{ 'products.product.sold_out' | t }}
+                </option>
+              {% endif %}
+            {% endfor %}
+          </select>
+        </div>
+      {% endif %}
+
+      <div class="product-quantity">
+        <label for="Quantity-{{ section.id }}">{{ 'products.product.quantity' | t }}</label>
+        <input type="number" id="Quantity-{{ section.id }}" name="quantity" value="1" min="1" aria-label="{{ 'products.product.quantity' | t }}">
+      </div>
+
+      <button type="submit" name="add" class="btn btn-primary" {% unless product.available %}disabled{% endunless %}>
+        {% if product.available %}
+          {{ 'products.product.add_to_cart' | t }}
+        {% else %}
+          {{ 'products.product.sold_out' | t }}
+        {% endif %}
+      </button>
+    {% endform %}
+
+    {% if section.settings.show_share %}
+      <div class="product-share">
+        <span>{{ 'products.product.share' | t }}</span>
+        <ul>
+          <li><a href="https://www.facebook.com/sharer.php?u={{ shop.url }}{{ product.url }}" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://twitter.com/intent/tweet?url={{ shop.url }}{{ product.url }}&text={{ product.title | escape }}" target="_blank" rel="noopener">Twitter</a></li>
+          <li><a href="https://pinterest.com/pin/create/button/?url={{ shop.url }}{{ product.url }}&media={{ product.featured_image | image_url: width: 1200 }}&description={{ product.title | escape }}" target="_blank" rel="noopener">Pinterest</a></li>
+        </ul>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main product",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Show vendor",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_share",
+      "label": "Show share links",
+      "default": true
+    }
+  ],
+  "templates": ["product"],
+  "presets": [
+    {
+      "name": "Main product"
+    }
+  ]
+}
+{% endschema %}

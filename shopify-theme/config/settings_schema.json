@@ -1,0 +1,56 @@
+[
+  {
+    "name": "Theme style",
+    "settings": [
+      {
+        "type": "color",
+        "id": "colors_background",
+        "label": "Background color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "colors_text",
+        "label": "Text color",
+        "default": "#0f172a"
+      },
+      {
+        "type": "color",
+        "id": "colors_accent",
+        "label": "Accent color",
+        "default": "#2563eb"
+      },
+      {
+        "type": "select",
+        "id": "typography_heading",
+        "label": "Heading font",
+        "default": "sans-serif",
+        "options": [
+          { "value": "sans-serif", "label": "Sans-serif" },
+          { "value": "serif", "label": "Serif" }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "typography_body",
+        "label": "Body font",
+        "default": "inter",
+        "options": [
+          { "value": "inter", "label": "Inter" },
+          { "value": "system", "label": "System" }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_cart_drawer",
+        "label": "Enable cart drawer",
+        "default": true
+      }
+    ]
+  }
+]

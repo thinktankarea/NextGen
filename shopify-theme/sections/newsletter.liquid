@@ -1,0 +1,65 @@
+<section class="newsletter">
+  <div class="newsletter-inner">
+    <h2>{{ section.settings.heading }}</h2>
+    <p>{{ section.settings.text }}</p>
+
+    {% form 'customer', id: 'NewsletterForm', class: 'newsletter-form' %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <label for="NewsletterForm-email" class="visually-hidden">{{ 'general.newsletter_form.email_placeholder' | t }}</label>
+      <input
+        id="NewsletterForm-email"
+        type="email"
+        name="contact[email]"
+        value="{{ form.email }}"
+        placeholder="{{ section.settings.placeholder }}"
+        required
+      >
+      <button type="submit" class="btn btn-primary">{{ section.settings.button_label }}</button>
+      {% if form.posted_successfully? %}
+        <p class="form-success">{{ 'general.newsletter_form.confirmation' | t }}</p>
+      {% endif %}
+      {% if form.errors %}
+        <div class="form-errors" role="alert">
+          {{ form.errors | default_errors }}
+        </div>
+      {% endif %}
+    {% endform %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Stay in the know"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Early access to launches, exclusive promotions, and stories from our makers."
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Input placeholder",
+      "default": "Enter your email"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Join the list"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}

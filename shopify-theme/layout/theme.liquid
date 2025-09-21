@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% if page_title != blank %}{{ page_title }} | {% endif %}{{ shop.name }}</title>
+    <meta name="description" content="{{ shop.meta_description | escape }}">
+    <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    <style>
+      :root {
+        --color-background: {{ settings.colors_background }};
+        --color-text: {{ settings.colors_text }};
+        --color-accent: {{ settings.colors_accent }};
+        --color-accent-dark: {{ settings.colors_accent | color_modify: 'lightness', -10 }};
+        --font-heading: {% if settings.typography_heading == 'serif' %}'Playfair Display', Georgia, serif{% else %}'Helvetica Neue', Arial, sans-serif{% endif %};
+        --font-body: {% if settings.typography_body == 'system' %}-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif{% else %}'Inter', 'Helvetica Neue', Arial, sans-serif{% endif %};
+      }
+    </style>
+    {{ content_for_header }}
+  </head>
+  <body class="template-{{ template.name | handleize }}">
+    <a class="skip-to-content" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
+    {% section 'header' %}
+
+    <main id="MainContent" class="main-content" role="main">
+      {{ content_for_layout }}
+    </main>
+
+    {% section 'footer' %}
+    {{ content_for_footer }}
+  </body>
+</html>

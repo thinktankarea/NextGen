@@ -1,0 +1,85 @@
+<section class="collection" data-section-id="{{ section.id }}">
+  <header class="collection-header">
+    <h1>{{ collection.title }}</h1>
+    {% if collection.description != blank %}
+      <div class="collection-description">{{ collection.description }}</div>
+    {% endif %}
+    {% if section.settings.show_sort %}
+      <div class="collection-filters">
+        <form method="get" action="{{ collection.url }}">
+          <label for="SortBy">{{ 'collections.sorting.title' | t }}</label>
+          <select name="sort_by" id="SortBy" onchange="this.form.submit()">
+            {% for option in collection.sort_options %}
+              <option value="{{ option.value }}" {% if option.value == collection.sort_by %}selected{% endif %}>{{ option.name }}</option>
+            {% endfor %}
+          </select>
+        </form>
+      </div>
+    {% endif %}
+  </header>
+
+  {% if collection.products_count > 0 %}
+    <div class="collection-grid">
+      {% paginate collection.products by section.settings.products_per_page %}
+        <div class="product-grid-items">
+          {% for product in collection.products %}
+            <article class="product-card">
+              <a href="{{ product.url }}" class="product-media">
+                {% if product.featured_image %}
+                  {{ product.featured_image | image_url: width: 600 | image_tag: alt: product.featured_image.alt, loading: 'lazy' }}
+                {% endif %}
+              </a>
+              <div class="product-details">
+                <h3><a href="{{ product.url }}">{{ product.title }}</a></h3>
+                <p class="price">{{ product.price | money }}</p>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+
+        {% if paginate.pages > 1 %}
+          <nav class="pagination" role="navigation">
+            {% if paginate.previous %}
+              <a href="{{ paginate.previous.url }}" class="pagination-prev">{{ 'general.pagination.previous' | t }}</a>
+            {% endif %}
+            <span class="pagination-status">{{ 'general.pagination.current_page' | t: current: paginate.current_page, total: paginate.pages }}</span>
+            {% if paginate.next %}
+              <a href="{{ paginate.next.url }}" class="pagination-next">{{ 'general.pagination.next' | t }}</a>
+            {% endif %}
+          </nav>
+        {% endif %}
+      {% endpaginate %}
+    </div>
+  {% else %}
+    <p>{{ 'collections.general.no_matches' | t }}</p>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Main collection",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_sort",
+      "label": "Show sort dropdown",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 6,
+      "max": 36,
+      "step": 6,
+      "default": 18
+    }
+  ],
+  "templates": ["collection"],
+  "presets": [
+    {
+      "name": "Main collection"
+    }
+  ]
+}
+{% endschema %}

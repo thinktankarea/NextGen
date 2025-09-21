@@ -1,0 +1,102 @@
+<header class="site-header" role="banner">
+  {% if section.settings.show_announcement and section.settings.announcement_text != blank %}
+    <div class="announcement" style="background-color: {{ section.settings.announcement_background }}; color: {{ section.settings.announcement_text_color }}">
+      <p>{{ section.settings.announcement_text }}</p>
+    </div>
+  {% endif %}
+
+  <div class="header-inner">
+    <div class="branding">
+      {% if section.settings.logo != blank %}
+        <a href="/" class="logo" aria-label="{{ shop.name }}">
+          <img src="{{ section.settings.logo | image_url: width: 240 }}" alt="{{ shop.name }}" loading="lazy">
+        </a>
+      {% else %}
+        <a href="/" class="store-name">{{ shop.name }}</a>
+      {% endif %}
+    </div>
+
+    {% if section.settings.menu != blank %}
+      <nav class="primary-nav" role="navigation">
+        <ul>
+          {% for link in section.settings.menu.links %}
+            <li>
+              <a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    {% endif %}
+
+    {% if section.settings.show_cta %}
+      <a class="header-cta" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label }}</a>
+    {% endif %}
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "tag": "section",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Primary navigation"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cta",
+      "label": "Show call to action button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Call to action label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Call to action link",
+      "default": "/collections/all"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_announcement",
+      "label": "Show announcement bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "announcement_text",
+      "label": "Announcement text",
+      "default": "Free shipping on orders over $75"
+    },
+    {
+      "type": "color",
+      "id": "announcement_background",
+      "label": "Announcement background",
+      "default": "#0f172a"
+    },
+    {
+      "type": "color",
+      "id": "announcement_text_color",
+      "label": "Announcement text color",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Header"
+    }
+  ]
+}
+{% endschema %}
